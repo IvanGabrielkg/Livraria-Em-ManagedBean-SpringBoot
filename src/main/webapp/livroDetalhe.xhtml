@@ -1,0 +1,45 @@
+<ui:composition template="template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:ui="http://java.sun.com/jsf/facelets">
+
+    <ui:define name="titulo">Detalhes do Livro</ui:define>
+
+    <ui:define name="conteudo">
+        <h:form style="display:flex; justify-content:center; align-items:center; padding:40px;">
+            <div style="display:flex; gap:40px; background:white; border-radius:15px; box-shadow:0 2px 8px rgba(0,0,0,0.15); padding:30px; width:80%;">
+
+                <!-- Imagem do livro -->
+                <div style="flex:1; text-align:center;">
+                    <h:graphicImage value="#{lojaBean.livroSelecionado.imagem}" alt="Capa do Livro"
+                                    style="width:300px; height:450px; border-radius:10px; object-fit:cover;" />
+                </div>
+
+                <!-- Detalhes -->
+                <div style="flex:2;">
+                    <h2 style="font-size:2em; color:#333;">#{lojaBean.livroSelecionado.nome}</h2>
+                    <h3 style="font-size:1.4em; color:#555; margin-bottom:20px;">#{lojaBean.livroSelecionado.autor}</h3>
+
+                    <p style="font-size:1.1em; color:#666; line-height:1.6; margin-bottom:30px;">
+                        Este é um resumo fictício do livro <b>#{lojaBean.livroSelecionado.nome}</b>, apenas para ilustrar o layout.
+                        Aqui você pode colocar uma sinopse, detalhes sobre o autor, gênero, e informações adicionais.
+                    </p>
+
+                    <h3 style="font-size:1.5em; color:#3949AB;">Preço: R$ #{lojaBean.livroSelecionado.preco}</h3>
+                    <br/>
+
+                    <p:commandButton value="Comprar agora"
+                                     icon="pi pi-shopping-cart"
+                                     action="#{lojaBean.comprar(lojaBean.livroSelecionado)}"
+                                     style="background-color:#3949AB; border:none; font-size:1.2em; padding:12px 25px;" />
+
+                    <p:commandButton value="Voltar"
+                                     icon="pi pi-arrow-left"
+                                     onclick="window.history.back(); return false;"
+                                     style="margin-left:15px; background-color:#E0E0E0; color:#333; border:none; font-size:1.1em; padding:10px 20px;" />
+                </div>
+            </div>
+        </h:form>
+    </ui:define>
+</ui:composition>

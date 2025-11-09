@@ -1,0 +1,61 @@
+<ui:composition template="template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:ui="http://java.sun.com/jsf/facelets">
+
+    <ui:define name="titulo">Página Inicial</ui:define>
+
+    <ui:define name="conteudo">
+        <div class="search-bar" style="display:flex; justify-content:center; margin:25px;">
+            <p:inputText placeholder="Pesquisar..." style="width:60%; border-radius:25px; padding:10px;" />
+            <p:commandButton icon="pi pi-search"
+                             style="margin-left:10px; background-color:#3949AB; border:none;" />
+        </div>
+
+        <div class="categories">
+            <h3>Por Categoria:</h3>
+            <p:carousel value="#{lojaBean.categorias}" var="cat" numVisible="5" circular="true">
+                <p:panel style="text-align:center; background:white; border-radius:10px; padding:15px; box-shadow:0 2px 6px rgba(0,0,0,0.1);">
+                    <i class="pi #{cat.icone}" style="font-size:2em; color:#3949AB;"></i>
+                    <br/>
+                    <h:outputText value="#{cat.nome}" />
+                </p:panel>
+            </p:carousel>
+        </div>
+
+        <h:form>
+    <div class="books">
+        <h3 style="font-size:1.6em; margin-bottom:15px;">Livros mais vendidos:</h3>
+
+        <p:carousel value="#{lojaBean.livros}" var="livro" numVisible="3" circular="true">
+            <p:panel style="text-align:center; background:white; border-radius:10px; padding:20px; box-shadow:0 2px 6px rgba(0,0,0,0.1);">
+                <!-- Imagem do livro -->
+                <h:graphicImage value="#{livro.imagem}" style="width:100px; height:150px; border-radius:5px;" />
+                <br/><br/>
+                <h:outputText value="#{livro.nome}" style="font-size:1.4em; font-weight:bold;" />
+                <br/>
+                <h:outputText value="#{livro.autor}" style="font-size:1em; color:gray;" />
+                <br/>
+                <h:outputText value="R$ #{livro.preco}" style="font-size:1.2em; font-weight:bold; color:#3949AB;" />
+                <br/><br/>
+
+                <!-- Botões -->
+                <p:commandButton value="Ver detalhes" 
+                                 icon="pi pi-info-circle"
+                                 action="#{lojaBean.verDetalhes(livro)}"
+                                 ajax="false"
+                                 style="background-color:#3949AB; border:none; margin-right:5px; font-size:1em;" />
+
+                <p:commandButton value="Comprar"
+                                 icon="pi pi-shopping-cart"
+                                 action="#{lojaBean.comprar(livro)}"
+                                 style="background-color:#4CAF50; border:none; font-size:1em;" />
+            </p:panel>
+        </p:carousel>
+    </div>
+</h:form>
+
+    </ui:define>
+
+</ui:composition>

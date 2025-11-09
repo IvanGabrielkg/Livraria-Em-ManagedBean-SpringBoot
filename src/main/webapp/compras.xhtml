@@ -1,0 +1,62 @@
+<ui:composition template="template.xhtml"
+    xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:p="http://primefaces.org/ui"
+    xmlns:ui="http://java.sun.com/jsf/facelets">
+
+    <ui:define name="titulo">Livraria Online - Comprar</ui:define>
+
+    <ui:define name="conteudo">
+
+        <!-- Barra de busca -->
+        <div style="display:flex; justify-content:center; margin-bottom:25px;">
+            <p:inputText placeholder="Pesquisar..." style="width:60%; border-radius:20px; padding:10px;" />
+            <p:commandButton icon="pi pi-search" style="margin-left:10px; border:none; background-color:#3949AB;" />
+        </div>
+
+        <!-- Carrossel de livros -->
+        <p:carousel value="#{lojaBean.livros}" var="livro"
+                    numVisible="1" numScroll="1"
+                    circular="true" autoplayInterval="0"
+                    style="max-width:400px; margin:auto;">
+
+            <p:panel style="background:white; border-radius:15px; padding:20px; box-shadow:0 2px 10px rgba(0,0,0,0.1); text-align:center;">
+                
+                <!-- Capa -->
+                <p:graphicImage value="#{livro.imagem}" alt="#{livro.nome}"
+                                style="max-width:250px; border-radius:10px; margin-bottom:10px;" />
+
+                <!-- Título e autor -->
+                <h3 style="margin:0; color:#000;">#{livro.nome}</h3>
+                <p style="margin:0; color:gray;">#{livro.autor}</p>
+
+                <!-- Preço -->
+                <h:outputText value="R$ #{livro.preco}" style="font-weight:bold; font-size:1.2em; color:#3949AB;" />
+
+                <!-- Ações -->
+                <div style="margin-top:10px;">
+                   <p:commandButton value="Comprar"
+                 icon="pi pi-book"
+                 action="#{lojaBean.selecionarLivro(livro)}"
+                 oncomplete="window.location='divroDetalhe.xhtml'"
+                 style="background-color:#3949AB; border:none; font-size:1.1em; padding:10px 20px;" />
+
+                </div>
+
+                <!-- Ícones secundários -->
+                <div style="margin-top:10px; display:flex; justify-content:center; gap:15px; color:#3949AB;">
+                    <i class="pi pi-share-alt" style="cursor:pointer;"></i>
+                    <i class="pi pi-heart" style="cursor:pointer;"></i>
+                </div>
+
+                <!-- Info frete -->
+                <p style="font-size:0.85em; color:#777; margin-top:10px;">
+                    <i class="pi pi-map-marker"></i>
+                    Insira seu CEP para obter informações sobre fretes.
+                </p>
+            </p:panel>
+
+        </p:carousel>
+
+    </ui:define>
+</ui:composition>
